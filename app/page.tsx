@@ -1,10 +1,38 @@
+import BookEntry from "./components/Book_entry";
+import { getBooks } from "./lib/api";
+import { Suspense } from "react";
+
+async function BookList() {
+  const books = await getBooks();
+
+  if (books.length === 0) {
+    return <p className="mt-10 text-center">Aucun livre pour le moment.</p>;
+  }
+
+  return (
+    <ul className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {books.map((book) => (
+        <li key={book.id}>
+          <BookEntry
+            title={book.title}
+            author={book.author}
+            summary={book.summary}
+          />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="">
-      <div className="border-2  rounded-t-xl text-center">
-        <h4>Bienvenu dans notre biblioteque</h4>
+    <div className="p-5">
+      <div className="mx-auto max-w-5xl rounded-t-xl border-2 text-center">
+        <h1>Bienvenue dans notre bibliothèque</h1>
       </div>
-      <div className="mt-10 flex flex-wrap justify-center gap-8"></div>
+      <Suspense fallback={<p>Chargement...</p>}>
+        <BookList />
+      </Suspense>
     </div>
   );
 }
