@@ -10,7 +10,7 @@ export default function Navbar() {
             </Link>
           </li>
           <li>
-            <Link href="/books/new" className="hover:text-slate-400">
+            <Link href="/book/Add" className="hover:text-slate-400">
               ajouter un livre
             </Link>
           </li>

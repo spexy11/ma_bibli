@@ -25,6 +25,7 @@ export async function addBook(form: FormData) {
       .insert(bookTable)
       .values({ title: title, author: author, summary: summary });
     updateTag("books");
+    redirect("/");
   }
 }
 

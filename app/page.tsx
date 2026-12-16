@@ -1,5 +1,7 @@
+import Link from "next/link";
 import BookEntry from "./components/Book_entry";
-import { getBooks } from "./lib/api";
+import Button from "./components/Button";
+import { deletebook, getBooks } from "./lib/api";
 import { Suspense } from "react";
 
 async function BookList() {
@@ -13,11 +15,19 @@ async function BookList() {
     <ul className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {books.map((book) => (
         <li key={book.id}>
-          <BookEntry
-            title={book.title}
-            author={book.author}
-            summary={book.summary}
-          />
+          <Link href={`/book/edit/${book.id}`} className="block">
+            <BookEntry
+              title={book.title}
+              author={book.author}
+              summary={book.summary}
+            />
+          </Link>
+          <form
+            className="mt-3 flex justify-center"
+            action={deletebook.bind(null, book.id)}
+          >
+            <Button type="submit">supprimer</Button>
+          </form>
         </li>
       ))}
     </ul>
