@@ -1,15 +1,24 @@
 import type { ReactNode } from "react";
-type BOOk_entry_props = {
+
+type BookEntryProps = {
   title: string;
-  auteur: string;
+  author: string;
+  summary: string;
   children?: ReactNode;
 };
-export default function Book_entry(props: BOOk_entry_props) {
+
+export default function BookEntry({
+  title,
+  author,
+  summary,
+  children,
+}: BookEntryProps) {
   return (
     <article className="rounded-lg border border-slate-300 bg-slate-100 p-4 dark:border-slate-700 dark:bg-slate-800">
-      <h2 className="text-xl font-bold">{props.title}</h2>
-      <h1 className="text-xl font-bold">{props.auteur}</h1>
-      {props.children}
+      <h2 className="text-xl font-bold">{title}</h2>
+      <p className="text-slate-600 dark:text-slate-300">{author}</p>
+      <p className="mt-2 line-clamp-3">{summary}</p>
+      {children}
     </article>
   );
 }
