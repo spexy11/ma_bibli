@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { ButtonHTMLAttributes } from "react";
 type buttonprops = ButtonHTMLAttributes<HTMLButtonElement>;
 export default function Button(props: buttonprops) {
   const { className, children, ...buttonProps } = props;

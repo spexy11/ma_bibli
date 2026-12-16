@@ -3,8 +3,10 @@ import BookEntry from "./components/Book_entry";
 import Button from "./components/Button";
 import { deletebook, getBooks } from "./lib/api";
 import { Suspense } from "react";
+import { connection } from "next/server";
 
 async function BookList() {
+  await connection();
   const books = await getBooks();
 
   if (books.length === 0) {

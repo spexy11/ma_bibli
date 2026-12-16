@@ -3,17 +3,11 @@
   "version": "10",
   "dialect": "postgres",
   "id": "30fad4b9-1e43-432c-983d-82b8500a2757",
-  "prevIds": [
-    "00000000-0000-0000-0000-000000000000"
-  ],
+  "prevIds": ["00000000-0000-0000-0000-000000000000"],
   "footprints": [
     {
       "statementType": "create_table",
-      "statementTarget": [
-        "table",
-        "public",
-        "Books"
-      ],
+      "statementTarget": ["table", "public", "Books"],
       "writes": [
         "s|tbl|public.Books",
         "n|tbl|public.Books",
@@ -22,9 +16,7 @@
         "n|type|public.Books",
         "n|rel|public.Books_pkey"
       ],
-      "reads": [
-        "n|sch|public"
-      ]
+      "reads": ["n|sch|public"]
     }
   ],
   "ddl": [
@@ -103,9 +95,7 @@
       "schema": "public",
       "table": "Books",
       "name": "Books_pkey",
-      "columns": [
-        "id"
-      ],
+      "columns": ["id"],
       "nameExplicit": false,
       "entityType": "pks"
     }
